@@ -1,0 +1,153 @@
+{
+  "info": {
+    "_postman_id": "5e0361dc-c708-4b90-8fdf-e12030f53644",
+    "name": "Cargo Norust Fleet API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "23487538"
+  },
+  "item": [
+    {
+      "name": "Get All Fleet",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/fleets",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "fleets"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Fleet by Code",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/fleets/:fleetCode",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "fleets",
+            ":fleetCode"
+          ],
+          "variable": [
+            {
+              "key": "fleetCode",
+              "value": "NORS-CVR-675"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Charters",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/charters",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "charters"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Fleet Departure",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/fleets/depart/:fleetCode",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "fleets",
+            "depart",
+            ":fleetCode"
+          ],
+          "variable": [
+            {
+              "key": "fleetCode",
+              "value": "NORS-CVR-675"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Fleet Arrival",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/fleets/arrive/:fleetCode",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "fleets",
+            "arrive",
+            ":fleetCode"
+          ],
+          "variable": [
+            {
+              "key": "fleetCode",
+              "value": "NORS-CVR-675"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3001"
+    }
+  ]
+}

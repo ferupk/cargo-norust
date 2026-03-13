@@ -1,0 +1,43 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  fleet-service:
+    build: ./services/fleet-service
+    ports:
+      - "3001:3001"
+    environment:
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672
+    volumes:
+      - fleet_sqlite_data:/app/data
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+
+  shipment-service:
+    build: ./services/shipment-service
+    ports:
+      - "3002:3002"
+    environment:
+      FLEET_SERVICE_URL: http://fleet-service:3001
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672
+    volumes:
+      - shipment_sqlite_data:/app/data
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      fleet-service:
+        condition: service_started
+    
+
+volumes:
+  fleet_sqlite_data:
+  shipment_sqlite_data:
